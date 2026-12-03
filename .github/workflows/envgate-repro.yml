@@ -1,0 +1,28 @@
+name: envgate-repro
+on:
+  push:
+    branches: [envgate-repro]
+    paths: ['repro/trigger.txt']
+jobs:
+  gated-a:
+    environment: repro-prod
+    runs-on:
+      - codebuild-RunnerDub-${{ github.run_id }}-${{ github.run_attempt }}
+      - gated-a-${{ github.run_id }}
+    steps:
+      - run: echo "gated-a started $(date -u +%FT%TZ)"
+      - run: sleep 20
+  gated-b:
+    environment: repro-prod
+    runs-on:
+      - codebuild-RunnerDub-${{ github.run_id }}-${{ github.run_attempt }}
+      - gated-b-${{ github.run_id }}
+    steps:
+      - run: echo "gated-b started $(date -u +%FT%TZ)"
+      - run: sleep 20
+  control-ungated:
+    runs-on:
+      - codebuild-RunnerDub-${{ github.run_id }}-${{ github.run_attempt }}
+      - control-${{ github.run_id }}
+    steps:
+      - run: echo "control started $(date -u +%FT%TZ)"
