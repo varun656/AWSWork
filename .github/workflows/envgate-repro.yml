@@ -11,7 +11,7 @@ jobs:
       - gated-a-${{ github.run_id }}
     steps:
       - run: echo "gated-a started $(date -u +%FT%TZ)"
-      - run: sleep 20
+      - run: sleep 15
   gated-b:
     environment: repro-prod
     runs-on:
@@ -19,7 +19,7 @@ jobs:
       - gated-b-${{ github.run_id }}
     steps:
       - run: echo "gated-b started $(date -u +%FT%TZ)"
-      - run: sleep 20
+      - run: sleep 15
   control-ungated:
     runs-on:
       - codebuild-RunnerDub-${{ github.run_id }}-${{ github.run_attempt }}
