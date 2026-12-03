@@ -1,8 +1,8 @@
 name: envgate-repro
 on:
+  workflow_dispatch:
   push:
     branches: [envgate-repro]
-    paths: ['repro/trigger.txt']
 jobs:
   gated-a:
     environment: repro-prod
